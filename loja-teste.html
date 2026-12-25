@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja de teste</title>
+<script>
+  // 1) Troque pelo ID do SEU contêiner de teste
+  const GTM_ID = 'GTM-XXXXXXX';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  // 2) Consentimento: abrir com ?consent=negado simula o erro
+  const negado = new URLSearchParams(location.search).get('consent') === 'negado';
+  const estado = negado ? 'denied' : 'granted';
+  gtag('consent', 'default', {
+    ad_storage: estado,
+    analytics_storage: estado,
+    ad_user_data: estado,
+    ad_personalization: estado
+  });
+
+  // 3) Carrega o GTM
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+  j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',GTM_ID);
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  button { padding: 10px 14px; margin: 0 8px 8px 0; cursor: pointer; }
+  pre { background: #f4f4f4; color: #111; padding: 12px; overflow: auto; }
+</style>
+</head>
+<body>
+  <h1>Loja de teste</h1>
+  <p>Fone de ouvido: R$ 149,90</p>
+
+  <button data-caso="ok">Compra correta</button>
+  <button data-caso="duplicada">Compra duplicada</button>
+  <button data-caso="semId">Sem transaction_id</button>
+  <button data-caso="semMoeda">Sem moeda</button>
+  <button data-caso="valorTexto">Valor com vírgula</button>
+
+  <p>Consentimento: <strong id="status"></strong></p>
+  <p><a href="?consent=negado">Recarregar com consentimento negado</a> | <a href="?">Recarregar com consentimento concedido</a></p>
+
+  <pre id="log">Nenhuma compra ainda.</pre>
+
+<script>
+  document.getElementById('status').textContent = negado ? 'negado' : 'concedido';
+
+  function comprar(caso) {
+    const ecommerce = {
+      transaction_id: 'T-' + Date.now(),
+      value: 149.90,
+      currency: 'BRL',
+      items: [{ item_id: 'SKU-1', item_name: 'Fone de ouvido', price: 149.90, quantity: 1 }]
+    };
+
+    // Erros plantados de propósito
+    if (caso === 'semId') delete ecommerce.transaction_id;
+    if (caso === 'semMoeda') delete ecommerce.currency;
+    if (caso === 'valorTexto') ecommerce.value = '149,90';
+
+    const vezes = caso === 'duplicada' ? 2 : 1;
+    for (let i = 0; i < vezes; i++) {
+      dataLayer.push({ ecommerce: null }); // limpa a compra anterior
+      dataLayer.push({ event: 'purchase', ecommerce: ecommerce });
+    }
+
+    document.getElementById('log').textContent =
+      'Caso: ' + caso + ' (' + vezes + 'x)\n' + JSON.stringify(ecommerce, null, 2);
+  }
+
+  document.querySelectorAll('button').forEach(function (botao) {
+    botao.addEventListener('click', function () { comprar(botao.dataset.caso); });
+  });
+</script>
+</body>
+</html>

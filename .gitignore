@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# Chaves (ex.: Gemini) nunca vão para o repositório
+.env
+.env.*
+
+# HAR pode conter cookies e identificadores: só entra depois de revisado
+*.har
