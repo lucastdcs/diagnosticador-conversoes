@@ -10,6 +10,7 @@ export type Compra = {
   // por isso os dois ficam separados.
   valorNumero: string | null; // epn.value
   valorTexto: string | null; // ep.value
+  gcs: string | null
 };
 
 export function extrairCompras(har: Har): Compra[] {
@@ -28,6 +29,7 @@ export function extrairCompras(har: Har): Compra[] {
       moeda: parametros.get('cu'),
       valorNumero: parametros.get('epn.value'),
       valorTexto: parametros.get('ep.value'),
+      gcs: parametros.get('gcs')
     });
   }
 

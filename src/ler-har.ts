@@ -18,7 +18,16 @@ if (compras.length === 0) {
     console.log('-', compra.id, compra.valorNumero ?? compra.valorTexto, compra.moeda);
   }
 
-  const erros = diagnosticar(compras);
+  const achados  = diagnosticar(compras);
+  const erros = achados.filter((achado) => achado.nivel === 'erro');
+  const avisos = achados.filter((achado) => achado.nivel === 'aviso')
   console.log('Erros encontrados:', erros.length);
-  for (const erro of erros) console.log('- ERRO:', erro);
+  console.log('Avisos encontrados:', avisos.length);
+  for (const achado of achados) {
+    if(achado.nivel === 'erro') {
+      console.log(' - ERRO: ', achado.mensagem )
+    } else if (achado.nivel === 'aviso') {
+      console.log(' - AVISO: ', achado.mensagem )
+    }
+  }
 }
