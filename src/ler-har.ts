@@ -11,16 +11,20 @@ console.log('Requisições no arquivo:', entradas.length);
 
 for (const entrada of entradas) {
   const url = new URL(entrada.request.url);
+  console.log(url.pathname)
+  let pathname = url.pathname;
+  let isPurchase = url.searchParams.get('en');
+  let value = url.searchParams.get('epn.value') ?? url.searchParams.get('ep.value');
+  let id = url.searchParams.get('ep.transaction_id');
+  let currency = url.searchParams.get('cu');
+
 
   // TODO 1: pule o que não for hit do GA4 (dica: url.pathname)
-  if(url.pathname != "analytics") {
-    break
-  } else continue
+  if (pathname !== "/g/collect") continue;
 
   // TODO 2: pule o que não for purchase (dica: url.searchParams.get('en'))
-  if(url.searchParams.get('en') != "purchase") {
-    break
-  } else continue
+ if (isPurchase !== "purchase") continue;
+
   // TODO 3: mostre transaction_id, value e currency
-   console.log(url.searchParams.get('ep.transaction_id'), url.searchParams.get('epn.value'), url.searchParams.get('ep.currency'))
+   console.log(value, id, currency)
 }
