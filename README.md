@@ -6,8 +6,8 @@ Projeto de estudo e portfólio, em construção. Stack prevista: Node.js e TypeS
 
 ## Etapas
 
-- [ ] 1. Loja de teste com GTM e GA4 próprios (em andamento)
-- [ ] 2. Leitor do HAR
+- [x] 1. Loja de teste com GTM e GA4 próprios (em andamento)
+- [x] 2. Leitor do HAR
 - [ ] 3. Camada de IA
 - [ ] 4. Medição: quantos erros plantados ele encontra
 
