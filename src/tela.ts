@@ -12,10 +12,10 @@ export type Relatorio = {
 };
 
 // Tons inspirados no Gemini
-const AZUL: Rgb = [71, 150, 227];
-const LILAS: Rgb = [145, 119, 199];
-const ROSA: Rgb = [202, 102, 115];
-const AMBAR: Rgb = [201, 138, 43];
+export const AZUL: Rgb = [71, 150, 227];
+export const LILAS: Rgb = [145, 119, 199];
+export const ROSA: Rgb = [202, 102, 115];
+export const AMBAR: Rgb = [201, 138, 43];
 
 // Quantas cores o terminal aceita, em bits. Fora dele (ex.: saída em arquivo), sem cor.
 export function profundidadeDeCor(saida: NodeJS.WriteStream): number {
@@ -24,7 +24,7 @@ export function profundidadeDeCor(saida: NodeJS.WriteStream): number {
   return saida.isTTY ? saida.getColorDepth() : 1;
 }
 
-function criarEstilo(bits: number) {
+export function criarEstilo(bits: number) {
   const ansi = (codigo: string, texto: string) => (bits > 1 ? `\x1b[${codigo}m${texto}\x1b[0m` : texto);
 
   const cor = ([r, g, b]: Rgb, texto: string, extra = '') => {
